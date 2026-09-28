@@ -1,10 +1,17 @@
 name: GitHub Actions Demo
-on:
-  schedule:
-    - cron: '* * * * *'
+
+on: [push]
+
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-      - run: python job.py
+
+      - run: echo "Bonjour depuis GitHub Actions" > fichier.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mon-fichier
+          path: fichier.txt
